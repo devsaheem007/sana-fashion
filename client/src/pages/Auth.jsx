@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import Logo from '../components/Brand.jsx';
-import { Seo, Spinner } from '../components/ui.jsx';
+import { Seo, Spinner, Icon } from '../components/ui.jsx';
 import { useAuth, useToast } from '../context/Providers.jsx';
 import { api, errMsg } from '../lib/api.js';
 
@@ -27,9 +27,35 @@ export function AuthShell({ title, subtitle, children, footer, admin = false }) 
   );
 }
 
-export const Input = ({ label, id, ...p }) => (
-  <div><label className="label" htmlFor={id}>{label}</label><input id={id} className="field" {...p} /></div>
-);
+export const Input = ({ label, id, ...p }) => {
+  const [visible, setVisible] = useState(false);
+  const isPassword = p.type === 'password';
+
+  return (
+    <div>
+      <label className="label" htmlFor={id}>{label}</label>
+      <div className="relative">
+        <input
+          id={id}
+          className={`field ${isPassword ? 'pr-12' : ''}`}
+          {...p}
+          type={isPassword && visible ? 'text' : p.type}
+        />
+        {isPassword && (
+          <button
+            type="button"
+            onClick={() => setVisible((v) => !v)}
+            aria-label={visible ? 'Hide password' : 'Show password'}
+            aria-pressed={visible}
+            className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-charcoal/60 transition-colors hover:text-ink"
+          >
+            <Icon name={visible ? 'eyeOff' : 'eye'} size={19} />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
 
 export function Login() {
   const { user, login } = useAuth();

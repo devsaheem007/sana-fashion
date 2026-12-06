@@ -1,43 +1,26 @@
 import { Link } from 'react-router-dom';
 
-/**
- * Reusable Sana Fashion brand component.
- *   variant: 'primary' (full wordmark) | 'compact' (monogram)
- *   tone:    'dark'  (dark logo, for light backgrounds)
- *            'light' (light logo, for dark backgrounds)
- *   size:    'sm' | 'md' | 'lg'
- *   to:      where it links (set to null for no link)
- */
+/** Clean, transparent wordmark with a circular SF monogram. */
 export default function Logo({ variant = 'primary', tone = 'dark', size = 'md', to = '/', className = '' }) {
-  const color = tone === 'light' ? 'text-ivory' : 'text-ink';
-  const border = tone === 'light' ? 'border-ivory' : 'border-ink';
-
+  const light = tone === 'light';
+  const compact = variant === 'compact';
   const sizes = {
-    sm: { word: 'text-[22px]', sub: 'text-[8px] tracking-[0.5em]', mono: 'h-8 w-8 text-lg' },
-    md: { word: 'text-[30px]', sub: 'text-[9px] tracking-[0.62em]', mono: 'h-10 w-10 text-2xl' },
-    lg: { word: 'text-[46px]', sub: 'text-[11px] tracking-[0.7em]', mono: 'h-14 w-14 text-4xl' },
-  }[size];
-
-  const content =
-    variant === 'compact' ? (
-      <span className={`inline-flex items-center justify-center border ${border} ${color} ${sizes.mono} font-serif font-semibold italic`} aria-label="Sana Fashion">
-        S
-      </span>
-    ) : (
-      <span className={`inline-flex flex-col items-center leading-none ${color}`} aria-label="Sana Fashion">
-        <span className={`font-serif font-semibold tracking-[0.28em] pl-[0.28em] ${sizes.word}`}>SANA</span>
-        <span className={`mt-1.5 flex items-center gap-2 font-sans font-semibold ${sizes.sub}`}>
-          <span className={`inline-block h-px w-3 ${tone === 'light' ? 'bg-ivory' : 'bg-ink'}`} />
-          FASHION
-          <span className={`inline-block h-px w-3 ${tone === 'light' ? 'bg-ivory' : 'bg-ink'}`} />
+    sm: { mark: 'h-8 w-8 text-[11px]', name: 'text-[12px]', sub: 'text-[7px]' },
+    md: { mark: 'h-10 w-10 text-[13px]', name: 'text-[15px]', sub: 'text-[8px]' },
+    lg: { mark: 'h-14 w-14 text-[17px]', name: 'text-[20px]', sub: 'text-[9px]' },
+  };
+  const s = sizes[size] || sizes.md;
+  const content = (
+    <span className={`inline-flex min-w-0 items-center gap-3 ${light ? 'text-ivory' : 'text-ink'}`}>
+      <span className={`${s.mark} inline-flex shrink-0 items-center justify-center rounded-full border ${light ? 'border-ivory/70' : 'border-ink/70'} font-serif leading-none`} aria-hidden="true">SF</span>
+      {!compact && (
+        <span className="flex min-w-0 flex-col leading-none">
+          <span className={`${s.name} whitespace-nowrap font-serif font-semibold tracking-[0.12em]`}>SANA FASHION</span>
+          <span className={`${s.sub} mt-1.5 whitespace-nowrap font-sans font-medium uppercase tracking-[0.28em] opacity-65`}>CONSIDERED STYLE</span>
         </span>
-      </span>
-    );
-
-  if (!to) return <span className={className}>{content}</span>;
-  return (
-    <Link to={to} className={`inline-block ${className}`} aria-label="Sana Fashion home">
-      {content}
-    </Link>
+      )}
+    </span>
   );
+  if (!to) return <span className={`inline-flex ${className}`}>{content}</span>;
+  return <Link to={to} className={`inline-flex max-w-full ${className}`} aria-label="Sana Fashion home">{content}</Link>;
 }

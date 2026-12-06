@@ -3,57 +3,137 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body,
+  #root {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+  }
   body {
     @apply bg-ivory font-sans text-charcoal antialiased;
     -webkit-tap-highlight-color: transparent;
   }
-  h1, h2, h3 { @apply text-ink; }
-  :focus-visible { outline: 2px solid #111; outline-offset: 3px; }
-  input, select, textarea, button { font: inherit; }
-  img { @apply block; }
+  h1,
+  h2,
+  h3 {
+    @apply text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 3px;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+  img {
+    @apply block;
+  }
 }
 
 @layer components {
-  .container-page { @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12; }
-  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-taupe; }
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
+    min-width: 0;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-taupe;
+  }
 
   /* Buttons: flat, square, no shadows */
-  .btn { @apply inline-flex items-center justify-center gap-2 border px-8 py-4 text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-40; }
-  .btn-dark { @apply border-ink bg-ink text-ivory hover:bg-charcoal; }
-  .btn-light { @apply border-ink bg-transparent text-ink hover:bg-ink hover:text-ivory; }
-  .btn-white { @apply border-ivory bg-ivory text-ink hover:bg-beige hover:border-beige; }
-  .btn-sm { @apply px-5 py-3 text-[11px]; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border px-8 py-4 text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-dark {
+    @apply border-ink bg-ink text-ivory hover:bg-charcoal;
+  }
+  .btn-light {
+    @apply border-ink bg-transparent text-ink hover:bg-ink hover:text-ivory;
+  }
+  .btn-white {
+    @apply border-ivory bg-ivory text-ink hover:bg-beige hover:border-beige;
+  }
+  .btn-sm {
+    @apply px-5 py-3 text-[11px];
+  }
 
-  .field { @apply w-full border border-beige bg-paper px-4 py-3.5 text-[15px] text-ink placeholder:text-taupe focus:border-ink focus:outline-none; }
-  .label { @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal; }
+  .field {
+    @apply w-full border border-beige bg-paper px-4 py-3.5 text-[15px] text-ink placeholder:text-taupe focus:border-ink focus:outline-none;
+  }
+  .label {
+    @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-charcoal;
+  }
 
-  .link-u { @apply underline decoration-taupe underline-offset-4 transition-colors hover:decoration-ink; }
-  .rule { @apply border-t border-beige; }
+  .link-u {
+    @apply underline decoration-taupe underline-offset-4 transition-colors hover:decoration-ink;
+  }
+  .rule {
+    @apply border-t border-beige;
+  }
 }
 
 /* ---- scroll reveal: elements ease in from the bottom or the sides ---- */
 .reveal {
   opacity: 0;
-  transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: opacity, transform;
 }
-.reveal[data-from='bottom'] { transform: translate3d(0, 56px, 0); }
-.reveal[data-from='left'] { transform: translate3d(-72px, 0, 0); }
-.reveal[data-from='right'] { transform: translate3d(72px, 0, 0); }
-.reveal.is-in { opacity: 1; transform: none; }
+.reveal[data-from="bottom"] {
+  transform: translate3d(0, 56px, 0);
+}
+.reveal[data-from="left"] {
+  transform: translate3d(-72px, 0, 0);
+}
+.reveal[data-from="right"] {
+  transform: translate3d(72px, 0, 0);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none !important; transition: none; }
-  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1;
+    transform: none !important;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* marquee for the announcement bar on small screens */
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee { animation: marquee 22s linear infinite; }
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 22s linear infinite;
+}
 
 /* hide number input arrows */
-input[type='number']::-webkit-outer-spin-button, input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-input[type='number'] { -moz-appearance: textfield; }
-
-body.no-scroll { overflow: hidden; }
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+body.no-scroll {
+  overflow: hidden;
+}

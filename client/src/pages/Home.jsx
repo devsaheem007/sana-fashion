@@ -89,7 +89,7 @@ export default function Home() {
           </div>
           <Reveal from="right" className="lg:col-span-5">
             <Link to="/shop?collection=winter-edit-2026" className="block overflow-hidden bg-beige">
-              <img src="/editorial/hero.svg" alt="Winter Edit 2026 campaign" className="aspect-[4/5] w-full object-cover" />
+              <img src="/images/editorial/hero.jpg" alt="Winter Edit 2026 campaign" className="aspect-[4/5] w-full object-cover" />
             </Link>
           </Reveal>
         </div>
@@ -105,9 +105,9 @@ export default function Home() {
       <section className="container-page mt-32">
         <SectionHead eyebrow="Shop by department" title="Women. Men. Accessories." />
         <div className="grid gap-4 md:grid-cols-3 md:gap-6">
-          <CollectionTile title="Women" sub="Dresses, tops, tailoring" to="/shop?gender=women" image="/editorial/women.svg" from="left" />
-          <CollectionTile title="Men" sub="Shirts, trousers, outerwear" to="/shop?gender=men" image="/editorial/men.svg" from="bottom" />
-          <CollectionTile title="Accessories" sub="Bags, shoes, finishing touches" to="/shop?category=bags,accessories,shoes" image="/editorial/accessories.svg" from="right" />
+          <CollectionTile title="Women" sub="Dresses, tops, tailoring" to="/shop?gender=women" image="/images/editorial/women.jpg" from="left" />
+          <CollectionTile title="Men" sub="Shirts, trousers, outerwear" to="/shop?gender=men" image="/images/editorial/men.jpg" from="bottom" />
+          <CollectionTile title="Accessories" sub="Bags, shoes, finishing touches" to="/shop?category=bags,accessories,shoes" image="/images/editorial/accessories.jpg" from="right" />
         </div>
       </section>
 
@@ -122,7 +122,7 @@ export default function Home() {
         <section className="mt-32 bg-beige">
           <div className="container-page grid items-center gap-12 py-20 lg:grid-cols-2">
             <Reveal from="left">
-              <img src={d.collection.image?.url || '/editorial/collection.svg'} alt={d.collection.name} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+              <img src={d.collection.slug === 'winter-edit-2026' ? '/images/editorial/winter.jpg' : (d.collection.image?.url || '/editorial/collection.svg')} alt={d.collection.name} loading="lazy" className="aspect-[4/5] w-full object-cover" />
             </Reveal>
             <Reveal from="right">
               <p className="eyebrow">{d.collection.season}</p>
@@ -151,13 +151,13 @@ export default function Home() {
       {/* 12. EDITORIAL CAMPAIGN */}
       <section className="container-page mt-32">
         <div className="grid gap-6 lg:grid-cols-12">
-          <Reveal from="left" className="lg:col-span-8">
+          <Reveal from="left" className="lg:col-span-7">
             <div className="relative overflow-hidden bg-beige">
-              <img src="/editorial/campaign.svg" alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <img src="/images/editorial/campaign.jpg" alt="" loading="lazy" className="aspect-[5/4] w-full object-cover" />
               <h2 className="absolute left-6 top-6 max-w-[60%] font-serif text-display-md font-semibold text-ink sm:left-10 sm:top-10">Made slowly.<br />Worn for years.</h2>
             </div>
           </Reveal>
-          <Reveal from="right" className="flex flex-col justify-end lg:col-span-4">
+          <Reveal from="right" className="flex flex-col justify-end lg:col-span-5">
             <p className="eyebrow">The campaign</p>
             <p className="mt-4 text-[17px] leading-relaxed text-charcoal/80">Every Sana piece begins with the fabric. We choose fibres that age well, cut patterns that flatter, and finish seams so a garment holds up long after the season ends.</p>
             <Link to="/about" className="link-u mt-6 w-fit text-[12px] font-semibold uppercase tracking-[0.18em]">Our story</Link>
@@ -211,7 +211,7 @@ export default function Home() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {[1, 2, 3, 4, 5, 6].map((n, i) => (
             <Reveal key={n} from={i % 2 ? 'bottom' : 'left'} delay={i * 60}>
-              <Link to="/shop?sort=newest" className="block overflow-hidden bg-beige"><img src={`/editorial/look-${n}.svg`} alt={`Look ${n}`} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105" /></Link>
+              <Link to="/shop?sort=newest" className="block overflow-hidden bg-beige"><img src={`/images/editorial/look-${n}.jpg`} alt={`Look ${n}`} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105" /></Link>
             </Reveal>
           ))}
         </div>

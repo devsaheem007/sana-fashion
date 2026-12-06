@@ -31,9 +31,60 @@ export async function releaseStock(items) {
 
 export async function restoreOrderStock(order) {
   if (order.stockRestored) return;
-  await releaseStock(order.items);
-  order.stockRestored = true;
-  if (order.couponCode) await Coupon.updateOne({ code: order.couponCode, usedCount: { $gt: 0 } }, { $inc: { usedCount: -1 } });
+
+  const session = await Order.startSession();
+
+  try {
+    await session.withTransaction(async () => {
+      const claimed = await Order.findOneAndUpdate(
+        { _id: order._id, stockRestored: { $ne: true } },
+        { $set: { stockRestored: true } },
+        { new: true, session }
+      );
+
+      if (!claimed) return;
+
+      for (const item of claimed.items) {
+        const result = await Product.updateOne(
+          {
+            _id: item.product,
+            variants: {
+              $elemMatch: {
+                size: item.size,
+                color: item.color
+              }
+            }
+          },
+          {
+            $inc: {
+              'variants.$.stock': item.quantity,
+              soldCount: -item.quantity
+            }
+          },
+          { session }
+        );
+
+        if (result.matchedCount !== 1) {
+          throw new Error(
+            `Could not restore stock for product ${item.product}, size ${item.size}, color ${item.color}`
+          );
+        }
+      }
+
+      if (claimed.couponCode) {
+        await Coupon.updateOne(
+          { code: claimed.couponCode, usedCount: { $gt: 0 } },
+          { $inc: { usedCount: -1 } },
+          { session }
+        );
+      }
+    });
+
+    const updated = await Order.findById(order._id);
+    order.stockRestored = Boolean(updated?.stockRestored);
+  } finally {
+    await session.endSession();
+  }
 }
 
 export function pushTimeline(order, status, note) {

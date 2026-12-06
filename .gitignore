@@ -3,3 +3,6 @@ dist/
 .env
 server/uploads/
 *.log
+
+# Local Netlify folder
+.netlify

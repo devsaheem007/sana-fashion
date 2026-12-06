@@ -224,6 +224,7 @@ function Header() {
                 </>
               )}
               <Link to="/contact">Contact</Link>
+              <Link to="/admin/login">Staff login</Link>
             </div>
           </nav>
         </div>
@@ -272,6 +273,7 @@ function Footer() {
         </nav>
         <nav className={col} aria-label="Company"><p className={h}>Company</p>
           <Link to="/about">About us</Link><Link to="/privacy">Privacy policy</Link><Link to="/terms">Terms &amp; conditions</Link>
+          <Link to="/admin/login">Staff login</Link>
           <p className="mt-4 text-ivory/60">{s.address}<br />{s.email}<br />{s.phone}</p>
         </nav>
       </div>

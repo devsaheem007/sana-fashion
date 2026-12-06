@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Spinner } from '../components/ui.jsx';
+import { Input } from '../pages/Auth.jsx';
 import { useToast } from '../context/Providers.jsx';
 import { api, dateFmt, errMsg, img, money } from '../lib/api.js';
 import { OrderBody, StatusBadge, STATUS_LABEL } from '../pages/Orders.jsx';
@@ -261,8 +262,8 @@ export function AdminSettings() {
       <form onSubmit={saveProfile} className="mt-14 grid gap-5 border-t border-beige pt-10 sm:grid-cols-2">
         <h2 className="font-serif text-2xl sm:col-span-2">Admin profile</h2>
         <div className="sm:col-span-2"><label className="label">Display name</label><input className="field" value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} /></div>
-        <div><label className="label">Current password</label><input className="field" type="password" autoComplete="current-password" value={p.currentPassword} onChange={(e) => setP({ ...p, currentPassword: e.target.value })} /></div>
-        <div><label className="label">New password (min 10 chars)</label><input className="field" type="password" autoComplete="new-password" value={p.newPassword} onChange={(e) => setP({ ...p, newPassword: e.target.value })} /></div>
+        <Input label="Current password" id="admin-current-password" type="password" autoComplete="current-password" value={p.currentPassword} onChange={(e) => setP({ ...p, currentPassword: e.target.value })} />
+        <Input label="New password (min 10 chars)" id="admin-new-password" type="password" autoComplete="new-password" value={p.newPassword} onChange={(e) => setP({ ...p, newPassword: e.target.value })} />
         <button className="btn btn-light w-fit">Update profile</button>
       </form>
     </div>

@@ -10,7 +10,6 @@ import { notFound, errorHandler } from './middleware/index.js';
 import { UPLOAD_DIR } from './utils/upload.js';
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -33,7 +32,7 @@ app.use('/api', routes);
 
 // Production: serve the built React app from this same server, so the site, the API
 // and the login cookies all share one domain (no CORS or cross-site cookie problems).
-const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../client/dist');
+const dist = path.resolve(process.cwd(), '../client/dist');
 if (process.env.NODE_ENV === 'production' && fs.existsSync(dist)) {
   app.use(express.static(dist, { maxAge: '1h', index: false }));
   app.get(/^\/(?!api\/|uploads\/).*/, (req, res) => res.sendFile(path.join(dist, 'index.html')));

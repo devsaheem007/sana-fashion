@@ -14,5 +14,8 @@
   },
   "devDependencies": {
     "concurrently": "^10.0.7"
+  },
+  "dependencies": {
+    "serverless-http": "^4.0.0"
   }
 }
